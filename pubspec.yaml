@@ -1,0 +1,25 @@
+name: batour
+description: BATOUR - Aplikasi Wisata Batam (Flutter + PHP + MySQL), versi Chrome.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+# "any" = pub memilih versi terbaru yang cocok dengan Flutter Anda.
+dependencies:
+  flutter:
+    sdk: flutter
+  http: any
+  shared_preferences: any
+  image_picker: any
+  cached_network_image: any
+  intl: any
+  provider: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

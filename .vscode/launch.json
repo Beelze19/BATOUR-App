@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "BATOUR (Chrome)",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "chrome",
+      "program": "lib/main.dart",
+      "args": ["--web-port", "5000"]
+    },
+    {
+      "name": "BATOUR (Chrome, release)",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "chrome",
+      "flutterMode": "release",
+      "program": "lib/main.dart",
+      "args": ["--web-port", "5000"]
+    }
+  ]
+}

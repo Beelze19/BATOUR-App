@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup awal (buat folder web + unduh paket)",
+      "type": "shell",
+      "command": "flutter create . --org com.batour --project-name batour --platforms=web && flutter pub get",
+      "problemMatcher": []
+    },
+    {
+      "label": "Jalankan di Chrome",
+      "type": "shell",
+      "command": "flutter run -d chrome --web-port 5000",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Meneruskan header Authorization ke PHP (sebagian konfigurasi Apache membuangnya).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
