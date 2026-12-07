@@ -8,6 +8,7 @@ import '../../providers/tour_cart.dart';
 import '../../services/booking_service.dart';
 import '../../widgets/cover_image.dart';
 import 'payment_screen.dart';
+import '../../core/app_colors.dart';
 
 class TourScreen extends StatefulWidget {
   const TourScreen({super.key});
@@ -81,8 +82,8 @@ class _TourScreenState extends State<TourScreen> {
               const SizedBox(width: 10),
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: const Color(0xFF9FB3B8)),
+                  color: context.c.surface,
+                  border: Border.all(color: context.c.line),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -115,7 +116,7 @@ class _TourScreenState extends State<TourScreen> {
             ),
           ...cart.items.map((d) => Card(
                 margin: const EdgeInsets.only(bottom: 8),
-                color: Colors.white,
+                color: context.c.surface,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14)),
@@ -126,8 +127,8 @@ class _TourScreenState extends State<TourScreen> {
                   subtitle: Text('${rupiah(d.price)} / orang'),
                   trailing: TextButton(
                     onPressed: () => cart.remove(d.id),
-                    child: const Text('Hapus',
-                        style: TextStyle(color: Color(0xFFB3361B))),
+                    child: Text('Hapus',
+                        style: TextStyle(color: context.c.danger)),
                   ),
                 ),
               )),
@@ -153,10 +154,10 @@ class _TourScreenState extends State<TourScreen> {
                         style: TextStyle(
                             fontSize: 17, fontWeight: FontWeight.w800)),
                     Text(rupiah(cart.total),
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w800,
-                            color: kTeal)),
+                            color: context.c.teal)),
                   ],
                 ),
               ],

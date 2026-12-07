@@ -9,6 +9,7 @@ import '../../data/api.dart';
 import '../../services/booking_service.dart';
 import '../../widgets/poll_builder.dart';
 import 'order_detail_screen.dart';
+import '../../core/app_colors.dart';
 
 class AdminOrdersScreen extends StatefulWidget {
   const AdminOrdersScreen({super.key});
@@ -135,7 +136,7 @@ class _OrderCard extends StatelessWidget {
               Text(
                   'Antrian #$queueNo · dipesan ${created == null ? '-' : tanggalJam(created)}',
                   style: TextStyle(
-                      color: isFirst ? kTeal : kMuted,
+                      color: isFirst ? context.c.teal : context.c.muted,
                       fontWeight: FontWeight.w700,
                       fontSize: 13)),
             const SizedBox(height: 4),
@@ -171,8 +172,8 @@ class _OrderCard extends StatelessWidget {
                   OutlinedButton(
                     style: OutlinedButton.styleFrom(
                         minimumSize: const Size(0, 44),
-                        foregroundColor: const Color(0xFFB3361B),
-                        side: const BorderSide(color: Color(0xFFB3361B))),
+                        foregroundColor: context.c.danger,
+                        side: BorderSide(color: context.c.danger)),
                     onPressed: () async {
                       final reason =
                           await askText(context, 'Tolak pesanan', 'Alasan');

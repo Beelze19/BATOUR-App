@@ -8,6 +8,7 @@ import '../../data/api.dart';
 import '../../models/models.dart';
 import '../../services/booking_service.dart';
 import '../../widgets/poll_builder.dart';
+import '../../core/app_colors.dart';
 
 /// Admin melihat kamar mana yang tersedia / terisi pada tanggal tertentu,
 /// dan bisa memblokir tanggal (renovasi, dipakai pribadi).
@@ -138,9 +139,9 @@ class _AdminCalendarScreenState extends State<AdminCalendarScreen> {
                 },
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Kamar Pending, Terkonfirmasi, atau Diblokir tidak bisa dipilih pengguna pada tanggal tersebut.',
-                style: TextStyle(fontSize: 12, color: kMuted),
+                style: TextStyle(fontSize: 12, color: context.c.muted),
               ),
             ],
           );
@@ -213,8 +214,8 @@ class _RoomStatusCard extends StatelessWidget {
                               style: const TextStyle(
                                   fontWeight: FontWeight.w700)),
                           Text(subtitle,
-                              style: const TextStyle(
-                                  fontSize: 13, color: kMuted)),
+                              style: TextStyle(
+                                  fontSize: 13, color: context.c.muted)),
                         ],
                       ),
                     ),

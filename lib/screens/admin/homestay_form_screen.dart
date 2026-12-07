@@ -6,6 +6,7 @@ import '../../models/models.dart';
 import '../../services/photo_service.dart';
 import '../../widgets/poll_builder.dart';
 import 'photo_manager_screen.dart';
+import '../../core/app_colors.dart';
 
 /// Tambah atau ubah kamar homestay (cabang, harga per malam, kapasitas, fasilitas).
 class HomestayFormScreen extends StatefulWidget {
@@ -190,8 +191,8 @@ class _HomestayFormScreenState extends State<HomestayFormScreen> {
                 const SizedBox(height: 8),
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFFB3361B),
-                      side: const BorderSide(color: Color(0xFFB3361B))),
+                      foregroundColor: context.c.danger,
+                      side: BorderSide(color: context.c.danger)),
                   onPressed: _busy ? null : _delete,
                   child: const Text('Hapus kamar'),
                 ),

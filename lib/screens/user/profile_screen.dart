@@ -6,6 +6,8 @@ import '../../core/app_theme.dart';
 import '../../core/ui.dart';
 import '../../data/api.dart';
 import '../../services/auth_service.dart';
+import '../../widgets/theme_mode_picker.dart';
+import '../../core/app_colors.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -92,14 +94,28 @@ class ProfileScreen extends StatelessWidget {
                               style: const TextStyle(
                                   fontSize: 18, fontWeight: FontWeight.w700)),
                           Text(user.email,
-                              style: const TextStyle(
-                                  fontSize: 13, color: kMuted)),
+                              style: TextStyle(
+                                  fontSize: 13, color: context.c.muted)),
                           Text(phone,
-                              style: const TextStyle(
-                                  fontSize: 13, color: kMuted)),
+                              style: TextStyle(
+                                  fontSize: 13, color: context.c.muted)),
                         ],
                       ),
                     ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              Panel(
+                padding: 16,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: const [
+                    Text('Tampilan',
+                        style:
+                            TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                    SizedBox(height: 10),
+                    ThemeModePicker(),
                   ],
                 ),
               ),
@@ -158,8 +174,8 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 20),
               OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFFB3361B),
-                  side: const BorderSide(color: Color(0xFFB3361B)),
+                  foregroundColor: context.c.danger,
+                  side: BorderSide(color: context.c.danger),
                   minimumSize: const Size.fromHeight(52),
                 ),
                 onPressed: () async {

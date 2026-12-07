@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
+import '../core/app_colors.dart';
 
 /// Gambar dari URL dengan placeholder bila belum ada foto.
 class CoverImage extends StatelessWidget {
@@ -12,11 +13,11 @@ class CoverImage extends StatelessWidget {
   final double? height;
   final double radius;
 
-  Widget _box(IconData icon) => Container(
+  Widget _box(BuildContext context, IconData icon) => Container(
         width: width,
         height: height,
-        color: const Color(0xFFE3DED2),
-        child: Icon(icon, color: kMuted),
+        color: context.c.placeholder,
+        child: Icon(icon, color: context.c.muted),
       );
 
   @override
@@ -24,14 +25,14 @@ class CoverImage extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: url == null
-          ? _box(Icons.image_outlined)
+          ? _box(context, Icons.image_outlined)
           : CachedNetworkImage(
               imageUrl: url!,
               width: width,
               height: height,
               fit: BoxFit.cover,
-              placeholder: (_, __) => _box(Icons.image_outlined),
-              errorWidget: (_, __, ___) => _box(Icons.broken_image_outlined),
+              placeholder: (_, __) => _box(context, Icons.image_outlined),
+              errorWidget: (_, __, ___) => _box(context, Icons.broken_image_outlined),
             ),
     );
   }

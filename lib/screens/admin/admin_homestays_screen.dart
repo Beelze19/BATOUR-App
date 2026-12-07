@@ -9,6 +9,7 @@ import '../../widgets/cover_image.dart';
 import '../../widgets/poll_builder.dart';
 import 'homestay_form_screen.dart';
 import 'photo_manager_screen.dart';
+import '../../core/app_colors.dart';
 
 class AdminHomestaysScreen extends StatelessWidget {
   const AdminHomestaysScreen({super.key});
@@ -100,11 +101,11 @@ class AdminHomestaysScreen extends StatelessWidget {
                                                   fontWeight: FontWeight.w700)),
                                           Text(
                                               '${rupiah(r.price)} / malam · maks. ${r.capacity} tamu',
-                                              style: const TextStyle(
-                                                  fontSize: 12, color: kMuted)),
+                                              style: TextStyle(
+                                                  fontSize: 12, color: context.c.muted)),
                                           Text(r.facilities.join(', '),
-                                              style: const TextStyle(
-                                                  fontSize: 12, color: kMuted)),
+                                              style: TextStyle(
+                                                  fontSize: 12, color: context.c.muted)),
                                         ],
                                       ),
                                     ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../data/api.dart';
 import '../models/models.dart';
 import 'poll_builder.dart';
+import '../core/app_colors.dart';
 
 /// Galeri foto untuk halaman user. Mengambil data dari server secara berkala, sehingga
 /// foto yang ditambah/diganti/dihapus admin ikut berubah.
@@ -42,7 +43,7 @@ class _PhotoGalleryState extends State<PhotoGallery> {
         if (photos.isEmpty) {
           return Container(
             height: widget.height,
-            color: const Color(0xFFE3DED2),
+            color: context.c.placeholder,
             alignment: Alignment.center,
             child: const Text('Belum ada foto'),
           );

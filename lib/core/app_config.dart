@@ -24,4 +24,11 @@ class AppConfig {
 
   /// Seberapa sering data di layar diperbarui dari server.
   static const pollInterval = Duration(seconds: 6);
+
+  /// Lokasi cuaca di Beranda (pusat Kota Batam) dan seberapa sering diperbarui.
+  /// Sumber data: Open-Meteo.com (gratis, tanpa kunci API).
+  static const weatherCity = 'Batam';
+  static const weatherLat = 1.1301;
+  static const weatherLon = 104.0529;
+  static const weatherRefresh = Duration(minutes: 10);
 }

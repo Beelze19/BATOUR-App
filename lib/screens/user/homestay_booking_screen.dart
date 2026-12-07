@@ -9,6 +9,7 @@ import '../../widgets/photo_gallery.dart';
 import '../../widgets/poll_builder.dart';
 import '../../widgets/range_calendar.dart';
 import 'payment_screen.dart';
+import '../../core/app_colors.dart';
 
 class HomestayBookingScreen extends StatefulWidget {
   const HomestayBookingScreen(
@@ -75,11 +76,11 @@ class _HomestayBookingScreenState extends State<HomestayBookingScreen> {
                     style: const TextStyle(
                         fontSize: 22, fontWeight: FontWeight.w800)),
                 Text('Maks. ${h.capacity} tamu · ${h.facilities.join(', ')}',
-                    style: const TextStyle(color: kMuted)),
+                    style: TextStyle(color: context.c.muted)),
                 const SizedBox(height: 4),
                 Text('${rupiah(h.price)} / malam',
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w700, color: kTeal)),
+                    style: TextStyle(
+                        fontWeight: FontWeight.w700, color: context.c.teal)),
                 const SizedBox(height: 16),
                 const Text('Pilih tanggal',
                     style: TextStyle(fontWeight: FontWeight.w700)),
@@ -139,10 +140,10 @@ class _HomestayBookingScreenState extends State<HomestayBookingScreen> {
                               style: TextStyle(
                                   fontSize: 17, fontWeight: FontWeight.w800)),
                           Text(rupiah(_total),
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w800,
-                                  color: kTeal)),
+                                  color: context.c.teal)),
                         ],
                       ),
                     ],

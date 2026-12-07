@@ -6,6 +6,7 @@ import '../../core/status.dart';
 import '../../core/ui.dart';
 import '../../services/booking_service.dart';
 import '../../widgets/poll_builder.dart';
+import '../../core/app_colors.dart';
 
 /// Admin melihat bukti pembayaran (bisa di-zoom) dan memutuskan.
 class OrderDetailScreen extends StatelessWidget {
@@ -85,8 +86,8 @@ class OrderDetailScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFFB3361B),
-                      side: const BorderSide(color: Color(0xFFB3361B))),
+                      foregroundColor: context.c.danger,
+                      side: BorderSide(color: context.c.danger)),
                   onPressed: () async {
                     final reason =
                         await askText(context, 'Tolak pesanan', 'Alasan');

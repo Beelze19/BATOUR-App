@@ -8,6 +8,7 @@ import '../../core/ui.dart';
 import '../../data/api.dart';
 import '../../widgets/poll_builder.dart';
 import 'payment_screen.dart';
+import '../../core/app_colors.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
@@ -110,8 +111,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(bookingDetail(b),
-                              style: const TextStyle(
-                                  fontSize: 13, color: kMuted)),
+                              style: TextStyle(
+                                  fontSize: 13, color: context.c.muted)),
                           Text('Total ${rupiah(b['totalPrice'] as num)}',
                               style: const TextStyle(fontSize: 13)),
                           if (status == BookingStatus.awaitingPayment)

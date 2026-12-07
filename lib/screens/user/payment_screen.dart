@@ -14,6 +14,7 @@ import '../../core/status.dart';
 import '../../core/ui.dart';
 import '../../services/booking_service.dart';
 import '../../widgets/poll_builder.dart';
+import '../../core/app_colors.dart';
 
 /// Layar pembayaran: timer 30 menit, Virtual Account, unggah bukti.
 /// Juga menampilkan keadaan lain (menunggu konfirmasi, dikonfirmasi, batal).
@@ -100,7 +101,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             ],
           ),
           const SizedBox(height: 4),
-          Text(bookingDetail(b), style: const TextStyle(color: kMuted)),
+          Text(bookingDetail(b), style: TextStyle(color: context.c.muted)),
           const Divider(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -108,10 +109,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
               const Text('Total',
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
               Text(rupiah(b['totalPrice'] as num),
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
-                      color: kTeal)),
+                      color: context.c.teal)),
             ],
           ),
         ],
@@ -181,8 +182,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Nomor Virtual Account',
-                      style: TextStyle(fontSize: 12, color: kMuted)),
+                  Text('Nomor Virtual Account',
+                      style: TextStyle(fontSize: 12, color: context.c.muted)),
                   Text(formatVa(va),
                       style: const TextStyle(
                           fontSize: 20,
@@ -211,16 +212,16 @@ class _PaymentScreenState extends State<PaymentScreen> {
         height: 200,
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.c.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFF9FB3B8)),
+          border: Border.all(color: context.c.line),
         ),
         child: _proof == null
-            ? const Center(
+            ? Center(
                 child: Text(
                     'Belum ada foto.\nPastikan nominal dan nomor VA terlihat jelas.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: kMuted)))
+                    style: TextStyle(color: context.c.muted)))
             : ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: Image.memory(_proof!, fit: BoxFit.cover)),
@@ -257,8 +258,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
       ),
       TextButton(
         onPressed: _busy ? null : _cancel,
-        child: const Text('Batalkan pesanan',
-            style: TextStyle(color: Color(0xFFB3361B))),
+        child: Text('Batalkan pesanan',
+            style: TextStyle(color: context.c.danger)),
       ),
     ];
   }
@@ -274,7 +275,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
         const SizedBox(height: 8),
         Text(text, textAlign: TextAlign.center,
-            style: const TextStyle(color: kMuted)),
+            style: TextStyle(color: context.c.muted)),
         const SizedBox(height: 20),
       ],
     );
@@ -315,7 +316,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               break;
             case BookingStatus.pending:
               children
-                ..add(_message(Icons.hourglass_top, kTeal,
+                ..add(_message(Icons.hourglass_top, context.c.teal,
                     'Menunggu konfirmasi admin',
                     'Bukti pembayaran Anda sudah dikirim. Admin akan memeriksa dan mengonfirmasi pesanan sesuai urutan pemesanan.'))
                 ..add(_summary(b));
@@ -323,13 +324,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
             case BookingStatus.confirmed:
             case BookingStatus.completed:
               children
-                ..add(_message(Icons.check_circle, kTeal,
+                ..add(_message(Icons.check_circle, context.c.teal,
                     'Pesanan dikonfirmasi', 'Terima kasih! Sampai jumpa di Batam.'))
                 ..add(_summary(b));
               break;
             case BookingStatus.rejected:
               children
-                ..add(_message(Icons.cancel, const Color(0xFFB3361B),
+                ..add(_message(Icons.cancel, context.c.danger,
                     'Pesanan ditolak',
                     (b['statusReason'] as String?) ??
                         'Silakan hubungi admin untuk informasi lebih lanjut.'))
@@ -337,7 +338,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               break;
             default: // cancelled / expired
               children
-                ..add(_message(Icons.timer_off, kMuted,
+                ..add(_message(Icons.timer_off, context.c.muted,
                     status == BookingStatus.expired
                         ? 'Waktu pembayaran habis'
                         : 'Pesanan dibatalkan',

@@ -5,6 +5,7 @@ import '../../data/api.dart';
 import '../../models/models.dart';
 import '../../services/photo_service.dart';
 import 'photo_manager_screen.dart';
+import '../../core/app_colors.dart';
 
 /// Tambah atau ubah destinasi (harga, jam buka, deskripsi, status).
 class DestinationFormScreen extends StatefulWidget {
@@ -156,8 +157,8 @@ class _DestinationFormScreenState extends State<DestinationFormScreen> {
                 const SizedBox(height: 8),
                 OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFFB3361B),
-                      side: const BorderSide(color: Color(0xFFB3361B))),
+                      foregroundColor: context.c.danger,
+                      side: BorderSide(color: context.c.danger)),
                   onPressed: _busy ? null : _delete,
                   child: const Text('Hapus destinasi'),
                 ),

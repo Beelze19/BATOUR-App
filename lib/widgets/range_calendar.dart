@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../core/app_theme.dart';
 import '../core/format.dart';
+import '../core/app_colors.dart';
 
 /// Kalender pilih check-in / check-out. Tanggal terisi tidak bisa dipilih
 /// sebagai check-in, dan rentang yang menembus tanggal terisi ditolak.
@@ -83,18 +84,18 @@ class _RangeCalendarState extends State<RangeCalendar> {
           day.isBefore(widget.checkOut!);
 
       Color? bg;
-      Color fg = kInk;
+      Color fg = context.c.ink;
       var strike = false;
       if (isIn || isOut) {
         bg = kTeal;
         fg = Colors.white;
       } else if (inRange) {
-        bg = const Color(0xFFCFE5E8);
+        bg = context.c.pill;
       } else if (past) {
-        fg = const Color(0xFF9AA7AB);
+        fg = context.c.mutedSoft;
       } else if (booked) {
-        bg = const Color(0xFFE3DED2);
-        fg = const Color(0xFF5E5E5E);
+        bg = context.c.placeholder;
+        fg = context.c.muted;
         strike = true;
       }
 
@@ -150,8 +151,8 @@ class _RangeCalendarState extends State<RangeCalendar> {
               .map((d) => Expanded(
                     child: Center(
                         child: Text(d,
-                            style: const TextStyle(
-                                fontSize: 12, color: kMuted))),
+                            style: TextStyle(
+                                fontSize: 12, color: context.c.muted))),
                   ))
               .toList(),
         ),
@@ -163,10 +164,10 @@ class _RangeCalendarState extends State<RangeCalendar> {
           children: cells,
         ),
         const SizedBox(height: 4),
-        const Align(
+        Align(
           alignment: Alignment.centerLeft,
           child: Text('Abu-abu tercoret = sudah dipesan',
-              style: TextStyle(fontSize: 12, color: kMuted)),
+              style: TextStyle(fontSize: 12, color: context.c.muted)),
         ),
       ],
     );

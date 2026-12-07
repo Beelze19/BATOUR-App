@@ -9,6 +9,7 @@ import '../../models/models.dart';
 import '../../providers/tour_cart.dart';
 import '../../widgets/photo_gallery.dart';
 import '../../widgets/poll_builder.dart';
+import '../../core/app_colors.dart';
 
 class DestinationDetailScreen extends StatelessWidget {
   const DestinationDetailScreen({super.key, required this.destinationId});
@@ -46,7 +47,7 @@ class DestinationDetailScreen extends StatelessWidget {
                               style: const TextStyle(
                                   fontSize: 24, fontWeight: FontWeight.w800)),
                           Text(d.category,
-                              style: const TextStyle(color: kMuted)),
+                              style: TextStyle(color: context.c.muted)),
                           const SizedBox(height: 12),
                           Panel(
                             child: Column(children: [

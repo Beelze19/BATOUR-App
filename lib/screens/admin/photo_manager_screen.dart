@@ -8,6 +8,7 @@ import '../../models/models.dart';
 import '../../services/photo_service.dart';
 import '../../widgets/cover_image.dart';
 import '../../widgets/poll_builder.dart';
+import '../../core/app_colors.dart';
 
 /// Admin menambah, menghapus, dan memilih sampul foto.
 /// Perubahan terlihat di halaman user dalam beberapa detik.
@@ -94,7 +95,7 @@ class _PhotoManagerScreenState extends State<PhotoManagerScreen> {
                           return Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: context.c.surface,
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Column(
@@ -114,7 +115,7 @@ class _PhotoManagerScreenState extends State<PhotoManagerScreen> {
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 8, vertical: 2),
                                             decoration: BoxDecoration(
-                                              color: kInk,
+                                              color: context.c.ink,
                                               borderRadius:
                                                   BorderRadius.circular(8),
                                             ),
@@ -150,9 +151,9 @@ class _PhotoManagerScreenState extends State<PhotoManagerScreen> {
                                               context,
                                               () => _service.removePhoto(photoId));
                                         },
-                                  child: const Text('Hapus',
+                                  child: Text('Hapus',
                                       style:
-                                          TextStyle(color: Color(0xFFB3361B))),
+                                          TextStyle(color: context.c.danger)),
                                 ),
                               ],
                             ),

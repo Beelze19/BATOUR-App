@@ -13,7 +13,9 @@ import '../../services/auth_service.dart';
 import '../../services/booking_service.dart';
 import '../../services/seed.dart';
 import '../../widgets/poll_builder.dart';
+import '../../widgets/theme_mode_picker.dart';
 import 'order_detail_screen.dart';
+import '../../core/app_colors.dart';
 
 typedef _Rows = List<Map<String, dynamic>>;
 
@@ -121,6 +123,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         style: TextStyle(
                             fontSize: 24, fontWeight: FontWeight.w800)),
                   ),
+                  const ThemeModeButton(),
                   IconButton(
                     tooltip: 'Keluar',
                     icon: const Icon(Icons.logout),
@@ -170,8 +173,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     else ...[
                       Text(
                           'Antrian #1 · dipesan ${tanggalJam(toDate(pending.first['createdAt']) ?? now)}',
-                          style: const TextStyle(
-                              color: kTeal, fontWeight: FontWeight.w700)),
+                          style: TextStyle(
+                              color: context.c.teal, fontWeight: FontWeight.w700)),
                       Text(
                           '${pending.first['userName'] ?? ''} · ${bookingTitle(pending.first)}'),
                       const SizedBox(height: 8),
@@ -205,7 +208,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   Widget _stat(String value, String label) => Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(14)),
+            color: context.c.surface, borderRadius: BorderRadius.circular(14)),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -216,7 +219,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                       fontSize: 22, fontWeight: FontWeight.w800)),
             ),
             Text(label,
-                style: const TextStyle(fontSize: 12, color: kMuted)),
+                style: TextStyle(fontSize: 12, color: context.c.muted)),
           ],
         ),
       );
@@ -263,8 +266,8 @@ class _Occupancy extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: ratio,
                         minHeight: 10,
-                        backgroundColor: const Color(0xFFE3DED2),
-                        color: kTeal,
+                        backgroundColor: context.c.placeholder,
+                        color: context.c.teal,
                       ),
                     ),
                   ),

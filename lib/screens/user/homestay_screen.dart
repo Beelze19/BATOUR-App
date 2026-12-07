@@ -7,6 +7,7 @@ import '../../models/models.dart';
 import '../../widgets/cover_image.dart';
 import '../../widgets/poll_builder.dart';
 import 'homestay_booking_screen.dart';
+import '../../core/app_colors.dart';
 
 class HomestayScreen extends StatefulWidget {
   const HomestayScreen({super.key});
@@ -64,7 +65,7 @@ class _HomestayScreenState extends State<HomestayScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(branch.address,
-                      style: const TextStyle(color: kMuted)),
+                      style: TextStyle(color: context.c.muted)),
                 ),
               const SizedBox(height: 12),
               _Rooms(branch: branch),
@@ -103,7 +104,7 @@ class _Rooms extends StatelessWidget {
           children: rooms
               .map((h) => Card(
                     margin: const EdgeInsets.only(bottom: 10),
-                    color: Colors.white,
+                    color: context.c.surface,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16)),
@@ -130,13 +131,13 @@ class _Rooms extends StatelessWidget {
                                           fontWeight: FontWeight.w700)),
                                   Text(
                                       'Maks. ${h.capacity} tamu · ${h.facilities.join(', ')}',
-                                      style: const TextStyle(
-                                          fontSize: 12, color: kMuted)),
+                                      style: TextStyle(
+                                          fontSize: 12, color: context.c.muted)),
                                   const SizedBox(height: 4),
                                   Text('${rupiah(h.price)} / malam',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           fontWeight: FontWeight.w700,
-                                          color: kTeal)),
+                                          color: context.c.teal)),
                                 ],
                               ),
                             ),

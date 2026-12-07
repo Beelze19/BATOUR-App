@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
+import 'app_colors.dart';
 
 void showMsg(BuildContext c, String m) {
   ScaffoldMessenger.of(c)
@@ -80,7 +81,7 @@ class Panel extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(padding),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.c.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: child,
@@ -101,7 +102,7 @@ class KV extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(k, style: const TextStyle(color: kMuted)),
+          Text(k, style: TextStyle(color: context.c.muted)),
           const SizedBox(width: 12),
           Expanded(
             child: Text(v,

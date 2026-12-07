@@ -9,6 +9,7 @@ import '../../widgets/cover_image.dart';
 import '../../widgets/poll_builder.dart';
 import 'destination_form_screen.dart';
 import 'photo_manager_screen.dart';
+import '../../core/app_colors.dart';
 
 class AdminDestinationsScreen extends StatefulWidget {
   const AdminDestinationsScreen({super.key});
@@ -80,8 +81,8 @@ class _AdminDestinationsScreenState extends State<AdminDestinationsScreen> {
                                             fontWeight: FontWeight.w700)),
                                     Text(
                                         '${d.category} · ${rupiah(d.price)} · ${d.photos.length} foto',
-                                        style: const TextStyle(
-                                            fontSize: 12, color: kMuted)),
+                                        style: TextStyle(
+                                            fontSize: 12, color: context.c.muted)),
                                   ],
                                 ),
                               ),
